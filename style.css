@@ -1,0 +1,80 @@
+    body {
+
+    }
+
+    h1 {
+        margin:0;
+        /*font-family: 'Oi';*/
+        font-size: 48px;
+        /*font-weight: normal;*/
+    }
+    h2{
+        margin:0;
+    }
+
+
+.container {
+  display: grid; /* Enables CSS Grid layout */
+  grid-template-columns: 1fr 1fr; /* Columns will be at least 300px wide, and fill available space */
+  grid-template-areas: "left-column right-column";
+  gap: 20px; /* Adds a 20px gap between columns */
+}
+
+
+
+.column-left {
+  grid-area: left-column;
+}
+
+.column-right {
+  grid-area: right-column;
+}
+
+.toggle-hidden{
+    color: indianred;
+}
+
+
+.toggle-hidden:hover{
+    cursor: pointer;
+    color: blueviolet;
+}
+
+/* Optional: Add styling for individual columns */
+.column-left, .column-right {
+  padding: 15px;
+  /*border: 1px solid #ccc;*/
+}
+
+#header{
+    padding-left:15px;  
+}
+
+#portrait {
+    width: 80%;
+    min-width: 350px;
+    float: right;   
+}
+
+/* When layout stacks (e.g. below 720 (grid width with padding) + 16 (body padding) - 1 (for max size that this can occcur) pxs) */
+@media (max-width: 735px) { 
+  #portrait {
+    float: none;
+    display: block;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .container {
+        grid-template-columns: 1fr; /* Single column */
+        grid-template-areas:
+          "right-column"
+          "left-column"; /* Right column above left column */
+    }
+}
+
+
+
+#top-most-title{
+    margin-top: 0;
+}
